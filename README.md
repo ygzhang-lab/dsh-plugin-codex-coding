@@ -13,7 +13,7 @@
 
 插件名/发布包名是 `dsh-plugin-codex-coding`，在 DSH 中的插件显示名是 **DSH Codex Coding**。源码与 issue 在 [ygzhang-lab/dsh-plugin-codex-coding](https://github.com/ygzhang-lab/dsh-plugin-codex-coding)。
 
-**版本号**：当前 `0.2.2-rc.6`。插件版本号与 DSH 版本号的对应关系见[安装](#安装)和[版本策略](#版本策略)，历史见[更新日志](CHANGELOG.md)。
+**版本号**：当前 `0.2.2`。插件版本号与 DSH 版本号的对应关系见[安装](#安装)和[版本策略](#版本策略)，历史见[更新日志](CHANGELOG.md)。
 
 ## 项目现状：停止更新，请迁移到 DSH Coding
 
@@ -229,7 +229,7 @@ DSH 桌面端的聊天输入框可以选模型和推理等级，它会写一条 
 
 | DSH 版本 | 安装的插件版本                                          | 说明                                                                   |
 | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| v0.2.2.x | `dsh-plugin-codex-coding` v0.2.2.x（当前 `0.2.2-rc.6`） | 走 `agent.model.select()` 定档，不注册 `agent/request` 的 effort 改写  |
+| v0.2.2.x | `dsh-plugin-codex-coding` v0.2.2.x（当前 `0.2.2`）      | 走 `agent.model.select()` 定档，不注册 `agent/request` 的 effort 改写  |
 | v0.2.1.x | `dsh-plugin-codex-coding` v0.2.1.x（`0.2.1-rc.N`）      | 旧接口线（`sessionController.selectionFor` 时代），与 DSH 0.2.1.x 配套 |
 
 `engines.dsh` 只声明 0.2.2 线（`>=0.2.2-rc.5 <0.3.0`），DSH 的插件安装/升级会按它拦下不匹配的组合：在 0.2.1.x 或 0.2.2-rc.4 及更早版本上装本插件会直接报 `incompatible-version`，而不是装上一个推理定档/投影读取静默失效的版本。升级 DSH 后请同步升级插件。
@@ -571,7 +571,7 @@ npm publish
 
 1. 提升 `package.json` 的 `version`，并在 [`CHANGELOG.md`](CHANGELOG.md) 追加对应条目；
 2. 提交并推送；
-3. 打 tag 并推送，例如 `git tag v0.2.2-rc.6 && git push origin v0.2.2-rc.6`（tag 只用于标记该版本对应的提交，**不会**触发发布）；
+3. 打 tag 并推送，例如 `git tag v0.2.2 && git push origin v0.2.2`（tag 只用于标记该版本对应的提交，**不会**触发发布）；
 4. 手动 Run workflow，先 `dry_run=true` 跑一次，确认无误再 `dry_run=false`。
 
 工作流带「版本已存在就跳过」的守卫，重复触发不会重复发布同一个版本；忘改版本号时同样会被跳过，不会报错。守卫是 fail-closed 的：只有 registry 明确返回 404 才认为「未发布」，查询超时、限流或 5xx 会让工作流失败而不是继续发布。

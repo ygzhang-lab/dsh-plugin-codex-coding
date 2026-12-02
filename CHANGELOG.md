@@ -2,11 +2,11 @@
 
 本文件记录 `dsh-plugin-codex-coding` 的发布变化，格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号规则与 DSH 的对应关系见 README 的[版本策略](README.md#版本策略)。
 
-## [0.2.2-rc.6] - 2026-12-03
+## [0.2.2] - 2026-12-03
 
 ### 变更
 
-- **版本号递增**：插件版本升到 `0.2.2-rc.6`，用于发布文档变更；`engines.dsh` 仍为 `>=0.2.2-rc.5 <0.3.0`，与 DSH 的版本线未变。本版只改文档（README 停止维护提示与迁移说明、两条 locale 简介、本更新日志），源码、提示词与工具行为没有变化。
+- **最终版本**：插件定为 `0.2.2`，是项目的最后一个版本。本版**只有文档更新**、没有功能变更与缺陷修复：README 增加停止维护提示与迁移说明（中英文）、两条 locale 简介补充停更提示、本更新日志同步；源码、提示词、工具行为与依赖范围都与 `0.2.2-rc.5` 一致，`engines.dsh` 仍为 `>=0.2.2-rc.5 <0.3.0`。
 - **停止维护**：本插件不再跟进 DSH 的版本迭代，也不再新增功能或修复缺陷。工程化任务的执行 → 验证 → 交付改由新插件 [`dsh-coding`](https://www.npmjs.com/package/dsh-coding) 承担（源码：[ygzhang-lab/dsh-coding](https://github.com/ygzhang-lab/dsh-coding)）；本仓库只保留现状说明与历史记录。
 
 ## [0.2.2-rc.5] - 2026-11-20
@@ -164,7 +164,7 @@
 
 - 首个发布：Codex Coding 预设、`apply_patch` 补丁工具、问答 / 审查 / Codex 三模式工作流、推理等级自动切换、本地 Skill 与 DSH 插件工具开关。
 
-[0.2.2-rc.6]: https://github.com/ygzhang-lab/dsh-plugin-codex-coding/releases/tag/v0.2.2-rc.6
+[0.2.2]: https://github.com/ygzhang-lab/dsh-plugin-codex-coding/releases/tag/v0.2.2
 [0.2.2-rc.5]: https://github.com/ygzhang-lab/dsh-plugin-codex-coding/releases/tag/v0.2.2-rc.5
 [0.2.2-rc.4]: https://github.com/ygzhang-lab/dsh-plugin-codex-coding/releases/tag/v0.2.2-rc.4
 [0.2.2-rc.3]: https://github.com/ygzhang-lab/dsh-plugin-codex-coding/releases/tag/v0.2.2-rc.3
