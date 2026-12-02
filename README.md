@@ -7,12 +7,94 @@
 [![NPM Version](https://img.shields.io/npm/v/dsh-plugin-codex-coding)](https://www.npmjs.com/package/dsh-plugin-codex-coding)
 [![NPM Downloads](https://img.shields.io/npm/dy/dsh-plugin-codex-coding)](https://www.npmjs.com/package/dsh-plugin-codex-coding)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/zh/plugins/ygzhang-lab/dsh-plugin-codex-coding)
+[![Maintenance](https://img.shields.io/badge/maintenance-ended-red)](https://www.npmjs.com/package/dsh-coding)
 
 它由 **一个自定义 DSH 预设（Codex Coding）+ 三个自定义 DSH 工具** 组成。插件本身不在 Host 启动时改变任何 Agent 行为；唯一入口是在新建会话时选择 **Codex Coding** 预设。
 
 插件名/发布包名是 `dsh-plugin-codex-coding`，在 DSH 中的插件显示名是 **DSH Codex Coding**。源码与 issue 在 [ygzhang-lab/dsh-plugin-codex-coding](https://github.com/ygzhang-lab/dsh-plugin-codex-coding)。
 
-**版本号**：当前 `0.2.2-rc.5`。插件版本号与 DSH 版本号的对应关系见[安装](#安装)和[版本策略](#版本策略)，历史见[更新日志](CHANGELOG.md)。
+**版本号**：当前 `0.2.2-rc.6`。插件版本号与 DSH 版本号的对应关系见[安装](#安装)和[版本策略](#版本策略)，历史见[更新日志](CHANGELOG.md)。
+
+## 项目现状：停止更新，请迁移到 DSH Coding
+
+> **本插件已停止更新。** 源码与 npm 包继续保留，但不再跟进 DSH 的版本迭代，也不再处理 issue、新增功能或修复缺陷。请改用下方链接的新插件。
+
+### 停更原因：
+
+本插件发布分享后，收到了社群和同事的反馈，正面：
+
+- **会话卡片** 交互好，不用每次任务会话重复输入大段重复的提示词，避免要多轮对话才能开工的问答式编程
+  
+- **验证交付** 终于有点 Code 的感觉了，不用教学
+
+   
+反面：
+
+
+- **小 Bug 类任务收益有限**：预设 + 提示词能省下几轮对话，但同样的活标准 DSH 也能完成。
+- **稍大的工程任务撑不住**：模块重构、审查测试这类动辄数十个文件、需要明确边界和有界交接的任务，仅靠「预设 + 提示词」约束执行、验证、交付，很难稳定做到。
+
+同期 DSH 的 RC 版本迭代了多次，接口与插件机制都在变，继续维护这层提示词约束的性价比越来越低。综合计量后，我重新开发了一款 Coding 插件。
+
+### 替代方案：DSH Coding
+
+结合 Claude Code、Codex 的使用经验，以及 DSH 的插件机制与特性，新插件把交付契约从提示词约束做成了机制：
+
+- **工程化任务编排**：五段式契约层层推进，requirements → plan → implement → verify → deliver 由插件驱动，而不是靠提示词约束被动依赖模型自律。
+- **三个子代理**：planner / implement / verify 默认跟随主代理当前模型（`auto`），也可以分别指定各自的模型，在交付质量与 Token 成本之间取舍。
+
+新插件已迭代数个版本，通过 NPM 发布，源码托管在 GitHub：
+
+- npm：<https://www.npmjs.com/package/dsh-coding>
+- GitHub：<https://github.com/ygzhang-lab/dsh-coding>
+
+它的 DSH 版本线与本插件相同（`engines.dsh`：`>=0.2.2-rc.5 <0.3.0`），不需要升级或降级 DSH。在 **Plugins → Add plugin** 里填 `dsh-coding`，或执行：
+
+```bash
+dsh plugin --profile <profile> add dsh-coding
+```
+
+装好后按新插件的 README 新建会话。旧插件可以先留着对照，确认迁移完成后再在 **Plugins** 页面禁用或卸载。
+
+### English
+
+> **This plugin is no longer maintained.** The repository and the npm package stay online, but I no longer follow DSH releases, ship fixes, or take feature requests. Please switch to the new plugin linked below.
+
+#### Why maintenance stopped
+
+After the plugin was shared, feedback from the community and colleagues split in two directions.
+
+What worked:
+
+- **Session cards**: a better interaction model — no re-pasting the same block of instructions in every session, and no several rounds of Q&A before work can start.
+- **Verify and deliver**: it finally feels like a coding agent rather than a tutorial bot.
+
+What did not:
+
+- **Small bug-fix tasks**: the preset plus prompt constraints saved a few turns, but plain DSH does the same work.
+- **Anything larger**: module refactors or reviews with tests involve tens of files, clear boundaries, and a bounded handoff; those are hard to hold together on preset + prompt constraints alone for execute → verify → deliver.
+
+Meanwhile DSH went through several RC iterations, and both its APIs and its plugin mechanism kept moving. Maintaining a layer of prompt-level constraints stopped paying off, so I built the plugin again.
+
+#### The replacement: DSH Coding
+
+Drawing on my experience with Claude Code and Codex, and on DSH's plugin mechanism and features, the new plugin turns the delivery contract from prompts into machinery:
+
+- **Engineering task orchestration**: the five-stage contract advances layer by layer — requirements → plan → implement → verify → deliver are driven by the plugin, instead of relying on the model to hold itself to a prompt.
+- **Three sub-agents**: planner / implement / verify follow the lead's current model by default (`auto`), and each can be given its own model — trading delivery quality against token cost.
+
+It is several releases in, published on npm, with the source on GitHub:
+
+- npm: <https://www.npmjs.com/package/dsh-coding>
+- GitHub: <https://github.com/ygzhang-lab/dsh-coding>
+
+Its DSH range is the same as this plugin (`engines.dsh`: `>=0.2.2-rc.5 <0.3.0`), so there is nothing to upgrade or downgrade. In **Plugins → Add plugin**, enter `dsh-coding`, or run:
+
+```bash
+dsh plugin --profile <profile> add dsh-coding
+```
+
+Then start a session as described in the new plugin's README. You can keep this plugin installed for comparison, and disable or uninstall it from **Plugins** once the migration is done.
 
 ## 快速使用方法
 
@@ -147,7 +229,7 @@ DSH 桌面端的聊天输入框可以选模型和推理等级，它会写一条 
 
 | DSH 版本 | 安装的插件版本                                          | 说明                                                                   |
 | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| v0.2.2.x | `dsh-plugin-codex-coding` v0.2.2.x（当前 `0.2.2-rc.5`） | 走 `agent.model.select()` 定档，不注册 `agent/request` 的 effort 改写  |
+| v0.2.2.x | `dsh-plugin-codex-coding` v0.2.2.x（当前 `0.2.2-rc.6`） | 走 `agent.model.select()` 定档，不注册 `agent/request` 的 effort 改写  |
 | v0.2.1.x | `dsh-plugin-codex-coding` v0.2.1.x（`0.2.1-rc.N`）      | 旧接口线（`sessionController.selectionFor` 时代），与 DSH 0.2.1.x 配套 |
 
 `engines.dsh` 只声明 0.2.2 线（`>=0.2.2-rc.5 <0.3.0`），DSH 的插件安装/升级会按它拦下不匹配的组合：在 0.2.1.x 或 0.2.2-rc.4 及更早版本上装本插件会直接报 `incompatible-version`，而不是装上一个推理定档/投影读取静默失效的版本。升级 DSH 后请同步升级插件。
@@ -169,7 +251,7 @@ peer 包必须由宿主提供。DSH 初始化的 profile 固定 `autoInstallPeer
 | 项目           | 规则                                          | 示例                                                           |
 | -------------- | --------------------------------------------- | -------------------------------------------------------------- |
 | `0.2.<补丁号>` | 与 DSH 的 `0.2.<补丁号>` 对齐                 | DSH `0.2.2.x` ↔ 插件 `0.2.2.x`；DSH `0.2.1.x` ↔ 插件 `0.2.1.x` |
-| `-rc.N`        | 插件自己的预发布号，不要求与 DSH 的 rc 号一致 | 插件 `0.2.2-rc.5`                                              |
+| `-rc.N`        | 插件自己的预发布号，不要求与 DSH 的 rc 号一致 | 插件 `0.2.2-rc.6`                                              |
 | 兼容范围       | 以 `engines.dsh` 和上面的安装表为准           | `engines.dsh`: `>=0.2.2-rc.5 <0.3.0`                           |
 
 ### DSH Desktop
@@ -489,7 +571,7 @@ npm publish
 
 1. 提升 `package.json` 的 `version`，并在 [`CHANGELOG.md`](CHANGELOG.md) 追加对应条目；
 2. 提交并推送；
-3. 打 tag 并推送，例如 `git tag v0.2.2-rc.5 && git push origin v0.2.2-rc.5`（tag 只用于标记该版本对应的提交，**不会**触发发布）；
+3. 打 tag 并推送，例如 `git tag v0.2.2-rc.6 && git push origin v0.2.2-rc.6`（tag 只用于标记该版本对应的提交，**不会**触发发布）；
 4. 手动 Run workflow，先 `dry_run=true` 跑一次，确认无误再 `dry_run=false`。
 
 工作流带「版本已存在就跳过」的守卫，重复触发不会重复发布同一个版本；忘改版本号时同样会被跳过，不会报错。守卫是 fail-closed 的：只有 registry 明确返回 404 才认为「未发布」，查询超时、限流或 5xx 会让工作流失败而不是继续发布。
